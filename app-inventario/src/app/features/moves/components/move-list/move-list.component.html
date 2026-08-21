@@ -1,0 +1,105 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/modules/dashboard">Home</a></li>
+    <li class="breadcrumb-item"><a href="/modules/moves">Movimientos</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Lista</li>
+  </ol>
+</nav>
+<form class="formHeader">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="inputEmail4">Nombre de Producto</label>
+        <input type="text" class="form-control" placeholder="" [(ngModel)]="productoNombre" name="productoNombre" />
+      </div>
+    </div>
+
+    <div class="col-md-4 list-group-btns d-flex justify-content-start align-items-center">
+      <button
+        class="btn btn-primary ctmbtn"
+        (click)="search()"
+        title="Buscar nombre de producto"
+      >
+        <i class="bi bi-search"></i> Buscar
+      </button>
+      <button class="btn btn-secondary ctmbtn" (click)="clear()" title="Limpiar nombre de producto">
+        <i class="bi bi-trash3"></i> Limpiar
+      </button>
+    </div>
+
+    <div class="col-md-4 list-group-btns">
+      <button
+        class="btn btn-success ctmbtn"
+        title="Redirigir a formulario de registro de nuevo movimiento"
+        (click)="new()"
+      >
+        <i class="bi bi-database-add"></i> Nuevo
+      </button>
+    </div>
+  </div>
+</form>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Nombre de Producto</th>
+      <th>Tipo</th>
+      <th>Cantidad</th>
+      <th class="acction">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (move of movesItemsPage(); track move.id) {
+      <tr>
+        <td>{{ move.productoNombre }}</td>
+        <td>{{ move.tipo }}</td>
+        <td>{{ move.cantidad }}</td>
+        <td>
+          <button
+            class="btn btn-outline-secondary me-2"
+            (click)="view(template, move)"
+            title="Ver"
+          >
+            <i class="bi bi-binoculars"></i>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+  <tfoot></tfoot>
+</table>
+<div class="row">
+  <div class="col-xs-12 col-12">
+    <pagination
+      [totalItems]="moves().length"
+      [itemsPerPage]="itemsPerPage"
+      (pageChanged)="pageChanged($event)"
+    ></pagination>
+  </div>
+</div>
+<ng-template #template>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">Detalle del movimiento</h4>
+    <button
+      type="button"
+      class="btn-close close pull-right"
+      aria-label="Close"
+      (click)="modalRef?.hide()"
+    >
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="title">{{ moveSelected()?.productoNombre }}</div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title">Tipo: {{ moveSelected()?.tipo }}</h6>
+        <h6 class="card-title">Cantidad: {{ moveSelected()?.cantidad }}</h6>
+        <hr />
+        <h6 class="card-title">Motivo: {{ moveSelected()?.motivo }}</h6>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary mt-5" (click)="closeView()">Close</button>
+  </div>
+</ng-template>

@@ -1,0 +1,185 @@
+<!-- Formulario de Detalles Reactivo controlado por señal showForm -->
+
+<div class="card border-0 shadow entry-form-card animate-fade-in my-4">
+  <!-- Cuerpo de la tarjeta con padding generoso (p-4) -->
+  <div class="card-body p-4 bg-white rounded shadow-sm">
+    <!-- Título de Sección Interno -->
+    <div class="mb-4 pb-2 border-bottom">
+      <h4 class="text-dark fw-bold m-0 flex-grow-1">
+        @if (isEditMode()) {
+          <i class="bi bi-pencil-square text-primary me-2"></i>Modificar Registro del Movimiento
+        } @else {
+          <i class="bi bi-person-lines-fill text-secondary me-2"></i>Información Detallada del
+          Movimiento
+        }
+      </h4>
+      <p class="text-muted small m-0 mt-1">
+        Por favor, verifique o actualice los campos correspondientes del movimiento.
+      </p>
+    </div>
+
+    <form [formGroup]="moveForm">
+      <!-- CADA CAMPO EN UNA FILA INDEPENDIENTE (w-100 mb-3) -->
+
+      <!-- Fila 2: Seleccionar producto -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <input
+            type="text"
+            class="form-control"
+            id="floatingProducto"
+            placeholder="Buscar producto..."
+            formControlName="buscarProducto"
+            (focus)="mostrarDropdown = true"
+            (blur)="cerrarDropdownConRetraso()"
+            autocomplete="off"
+            [class.is-invalid]="
+              moveForm.get('productoId')?.invalid && moveForm.get('buscarProducto')?.touched
+            "
+            [class.is-valid]="
+              moveForm.get('productoId')?.valid && moveForm.get('buscarProducto')?.touched
+            "
+          />
+          <label for="floatingProducto" class="text-secondary fw-semibold">Buscar Producto</label>
+        </div>
+
+        <!-- LISTA DE RESULTADOS FLOTANTE -->
+        @if (mostrarDropdown && productsItems().length > 0) {
+          <ul
+            class="list-group position-absolute w-100 shadow-lg start-0 z-3"
+            style="max-height: 200px; overflow-y: auto; margin-top: 2px"
+          >
+            @for (prod of productsItems(); track prod.id) {
+              <li
+                class="list-group-item list-group-item-action d-flex justify-content-between align-items-center c-pointer"
+                (click)="seleccionarProducto(prod)"
+                style="cursor: pointer"
+              >
+                <span>{{ prod.nombre }}</span>
+                <span class="badge bg-secondary rounded-pill">Stock: {{ prod.stock }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        <!-- MENSAJE DE ERROR -->
+        @if (moveForm.get('productoId')?.invalid && moveForm.get('buscarProducto')?.touched) {
+          <div class="invalid-feedback d-block pt-1 ps-2">
+            Debe seleccionar un producto válido de la lista.
+          </div>
+        }
+      </div>
+
+      <!-- Fila 2: Tipo de movimiento -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <select
+            class="form-control"
+            id="floatingTipoMovimiento"
+            placeholder="Tipo de Movimiento"
+            formControlName="tipo"
+            [class.is-invalid]="
+              moveForm.get('tipo')?.invalid && moveForm.get('tipo')?.touched
+            "
+            [class.is-valid]="
+              moveForm.get('tipo')?.valid && moveForm.get('tipo')?.touched
+            "
+          >
+            <option disabled selected>-- Elige una opción --</option>
+            @for (tipo of tiposMovimiento; track tipo) {
+              <option [value]="tipo">
+                {{ etiquetasMovimiento[tipo] }}
+              </option>
+            }
+          </select>
+          <label for="floatingTipoMovimiento" class="text-secondary fw-semibold">Tipo</label>
+        </div>
+          @if (
+            moveForm.get('tipo')?.invalid &&
+            (moveForm.get('tipo')?.touched || moveForm.get('tipo')?.dirty)
+          ) {
+            <div class="invalid-feedback d-block pt-1 ps-2">
+              El tipo de movimiento es obligatorio.
+            </div>
+          }
+      </div>
+
+      <!-- Fila 3: Motivo de movimiento -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <input
+            type="text"
+            class="form-control"
+            id="floatingName"
+            placeholder="Motivo"
+            formControlName="motivo"
+            [class.is-invalid]="
+              moveForm.get('motivo')?.invalid &&
+              (moveForm.get('motivo')?.touched || moveForm.get('motivo')?.dirty)
+            "
+            [class.is-valid]="
+              moveForm.get('motivo')?.valid &&
+              (moveForm.get('motivo')?.touched || moveForm.get('motivo')?.dirty)
+            "
+          />
+          <label for="floatingName" class="text-secondary fw-semibold">Motivo</label>
+        </div>
+          @if (
+            moveForm.get('motivo')?.invalid &&
+            (moveForm.get('motivo')?.touched || moveForm.get('motivo')?.dirty)
+          ) {
+            <div class="invalid-feedback d-block pt-1 ps-2">
+              El motivo es obligatorio (mínimo 5 letras).
+            </div>
+          }
+      </div>
+
+      <!-- Fila 4: cantidad de movimiento -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <input
+            type="number"
+            class="form-control"
+            id="floatingName"
+            placeholder="Cantidad"
+            formControlName="cantidad"
+            [class.is-invalid]="
+              moveForm.get('cantidad')?.invalid &&
+              (moveForm.get('cantidad')?.touched || moveForm.get('cantidad')?.dirty)
+            "
+            [class.is-valid]="
+              moveForm.get('cantidad')?.valid &&
+              (moveForm.get('cantidad')?.touched || moveForm.get('cantidad')?.dirty)
+            "
+          />
+          <label for="floatingName" class="text-secondary fw-semibold">Cantidad</label>
+        </div>
+          @if (
+            moveForm.get('cantidad')?.invalid &&
+            (moveForm.get('cantidad')?.touched || moveForm.get('cantidad')?.dirty)
+          ) {
+            <div class="invalid-feedback d-block pt-1 ps-2">La cantidad es obligatoria.</div>
+          }
+      </div>
+
+      <!-- Botonera de Acción Inferior Estilizada -->
+      <div class="pt-3 border-top d-flex justify-content-end gap-2">
+        <button
+          type="button"
+          class="btn btn-light border text-secondary px-4 py-2 fw-semibold"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="btn btn-success px-4 py-2 shadow-sm fw-semibold"
+          [disabled]="moveForm.invalid || !moveForm.dirty"
+          (click)="onSubmit()"
+        >
+          <i class="bi bi-cloud-upload me-2"></i>Grabar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

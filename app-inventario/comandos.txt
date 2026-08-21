@@ -1,0 +1,39 @@
+instalar API server local JSON
+>npm install -D json-server
+
+
+instalar bootstrap
+>npm install bootstrap@5.3.8
+
+instalar popperjs - (para cooregir posicionamiento en diseño de las imagenes)
+>npm install bootstrap bootstrap-icons @popperjs/core
+
+Instalar API server local JSON
+>npm install json-server
+
+Iniciar API JSON
+>npx json-server --watch .\public\data\inventario.data.json
+
+iniciar proyecto
+>ng serve -o
+
+// Mesagges
+npm install sweetalert2
+//se uso esta version ya que la anterior al momento de instalar fallo
+npm install sweetalert2 --save --legacy-peer-deps
+npm install ngx-toastr --save
+//se uso esta version ya que la anterior al momento de instalar fallo
+npm install ngx-toastr --save --legacy-peer-deps
+
+
+//Pagination, Modals, ocurrio una falla al instalar est version
+ng add ngx-bootstrap
+//Pagination, Modals, esta version si funciona
+npm install ngx-bootstrap@latest --save --legacy-peer-deps
+
+
+/***************************************/
+docker build -t anovoa1975/app-rrhh-v2:0.0.1 .
+
+docker run --name app-rrhh-v2 -p4200:4200 anovoa1975/app-rrhh-v2:0.0.1
+docker run --name app-rrhh-v2-qa -p4201:4200 anovoa1975/app-rrhh-v2:0.0.1

@@ -1,0 +1,173 @@
+<!-- Formulario de Detalles Reactivo controlado por señal showForm -->
+
+  <div class="card border-0 shadow entry-form-card animate-fade-in my-4">
+
+    <!-- Cuerpo de la tarjeta con padding generoso (p-4) -->
+    <div class="card-body p-4 bg-white rounded shadow-sm">
+
+      <!-- Título de Sección Interno -->
+      <div class="mb-4 pb-2 border-bottom">
+        <h4 class="text-dark fw-bold m-0 flex-grow-1">
+          @if (isEditMode()) {
+            <i class="bi bi-pencil-square text-primary me-2"></i>Modificar Registro del Producto
+          } @else {
+            <i class="bi bi-person-lines-fill text-secondary me-2"></i>Información Detallada del Producto
+          }
+        </h4>
+        <p class="text-muted small m-0 mt-1">Por favor, verifique o actualice los campos correspondientes del producto.</p>
+      </div>
+
+      <form [formGroup]="productForm">
+
+        <!-- CADA CAMPO EN UNA FILA INDEPENDIENTE (w-100 mb-3) -->
+
+        <!-- Fila 1: ID -->
+        <!--<div class="w-100 mb-3">
+          <div class="form-floating shadow-sm">
+            <input type="text" class="form-control bg-light" id="floatingId" placeholder="ID" formControlName="id" />
+            <label for="floatingId" class="text-secondary fw-semibold">ID del Producto</label>
+          </div>
+        </div>-->
+
+        <!-- Fila 2: Nombre del Producto -->
+        <div class="w-100 mb-3 position-relative">
+          <div class="form-floating shadow-sm">
+            <input
+              type="text"
+              class="form-control"
+              id="floatingName"
+              placeholder="Nombre del Producto"
+              formControlName="nombre"
+              [class.is-invalid]="productForm.get('nombre')?.invalid && (productForm.get('nombre')?.touched || productForm.get('nombre')?.dirty)"
+              [class.is-valid]="productForm.get('nombre')?.valid && (productForm.get('nombre')?.touched || productForm.get('nombre')?.dirty)"
+            />
+            <label for="floatingName" class="text-secondary fw-semibold">Nombre del Producto</label>
+          </div>
+            @if (productForm.get('nombre')?.invalid && (productForm.get('nombre')?.touched || productForm.get('nombre')?.dirty)) {
+              <div class="invalid-feedback d-block pt-1 ps-2">
+                El nombre es obligatorio (mínimo 5 letras).
+              </div>
+            }
+        </div>
+
+        <!-- Fila 3: Descripcion del producto -->
+        <div class="w-100 mb-3 position-relative">
+          <div class="form-floating shadow-sm">
+            <input
+              type="text"
+              class="form-control"
+              id="floatingDescription"
+              placeholder="Descripción del Producto"
+              formControlName="descripcion"
+              [class.is-invalid]="productForm.get('descripcion')?.invalid && (productForm.get('descripcion')?.touched || productForm.get('descripcion')?.dirty)"
+              [class.is-valid]="productForm.get('descripcion')?.valid && (productForm.get('descripcion')?.touched || productForm.get('descripcion')?.dirty)"
+            />
+            <label for="floatingDescription" class="text-secondary fw-semibold">Descripción del Producto</label>
+          </div>
+            @if (productForm.get('descripcion')?.invalid && (productForm.get('descripcion')?.touched || productForm.get('descripcion')?.dirty)) {
+              <div class="invalid-feedback d-block pt-1 ps-2">
+                Ingresa una descripción del producto.
+              </div>
+            }
+        </div>
+
+      <!-- Fila 4: Categoria del producto -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <select
+            class="form-control"
+            id="floatingCategoria"
+            placeholder="Categoría"
+            formControlName="categoriaId"
+            [class.is-invalid]="
+              productForm.get('categoriaId')?.invalid &&
+              (productForm.get('categoriaId')?.touched || productForm.get('categoriaId')?.dirty)
+            "
+            [class.is-valid]="
+              productForm.get('categoriaId')?.valid &&
+              (productForm.get('categoriaId')?.touched || productForm.get('categoriaId')?.dirty)
+            "
+          >
+            <option disabled selected>-- Elige una opción --</option>
+            @for (category of categories(); track category) {
+              <option [value]="category.id">
+                {{ category.nombre }}
+              </option>
+            }
+          </select>
+          <label for="floatingCategoria" class="text-secondary fw-semibold">Categoría</label>
+        </div>
+            @if (productForm.get('categoriaId')?.invalid && (productForm.get('categoriaId')?.touched || productForm.get('categoriaId')?.dirty)) {
+              <div class="invalid-feedback d-block pt-1 ps-2">
+                Selecciona una categoría para el producto.
+              </div>
+            }
+      </div>
+
+      <!-- Fila 5: Precio del producto -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <input
+            type="number"
+            class="form-control"
+            id="floatingPrecio"
+            placeholder="Precio"
+            formControlName="precio"
+            [class.is-invalid]="
+              productForm.get('precio')?.invalid &&
+              (productForm.get('precio')?.touched || productForm.get('precio')?.dirty)
+            "
+            [class.is-valid]="
+              productForm.get('precio')?.valid &&
+              (productForm.get('precio')?.touched || productForm.get('precio')?.dirty)
+            "
+          />
+          <label for="floatingPrecio" class="text-secondary fw-semibold">Precio</label>
+        </div>
+          @if (
+            productForm.get('precio')?.invalid &&
+            (productForm.get('precio')?.touched || productForm.get('precio')?.dirty)
+          ) {
+            <div class="invalid-feedback d-block pt-1 ps-2">El precio es obligatorio.</div>
+          }
+      </div>
+
+      <!-- Fila 6: Stock del producto -->
+      <div class="w-100 mb-3 position-relative">
+        <div class="form-floating shadow-sm">
+          <input
+            type="number"
+            class="form-control"
+            id="floatingStock"
+            placeholder="Stock"
+            formControlName="stock"
+            [class.is-invalid]="
+              productForm.get('stock')?.invalid &&
+              (productForm.get('stock')?.touched || productForm.get('stock')?.dirty)
+            "
+            [class.is-valid]="
+              productForm.get('stock')?.valid &&
+              (productForm.get('stock')?.touched || productForm.get('stock')?.dirty)
+            "
+          />
+          <label for="floatingStock" class="text-secondary fw-semibold">Stock</label>
+        </div>
+          @if (
+            productForm.get('stock')?.invalid &&
+            (productForm.get('stock')?.touched || productForm.get('stock')?.dirty)
+          ) {
+            <div class="invalid-feedback d-block pt-1 ps-2">El stock es obligatorio.</div>
+          }
+      </div>
+      <!-- Botonera de Acción Inferior Estilizada -->
+      <div class="pt-3 border-top d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-light border text-secondary px-4 py-2 fw-semibold" (click)="cancel()">
+          Cancel
+        </button>
+          <button type="button" class="btn btn-success px-4 py-2 shadow-sm fw-semibold" [disabled]="productForm.invalid || !productForm.dirty" (click)="onSubmit()">
+            <i class="bi bi-cloud-upload me-2"></i>Grabar
+          </button>
+      </div>
+      </form>
+    </div>
+  </div>

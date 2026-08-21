@@ -1,0 +1,110 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/modules/dashboard">Home</a></li>
+    <li class="breadcrumb-item"><a href="/modules/categories">Categorías</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Lista</li>
+  </ol>
+</nav>
+<form class="formHeader">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="form-group">
+        <label for="inputEmail4">Nombre</label>
+        <input type="text" class="form-control" placeholder="" [(ngModel)]="name" name="name" />
+      </div>
+    </div>
+
+    <div class="col-md-4 list-group-btns d-flex justify-content-start align-items-center">
+      <button
+        class="btn btn-primary ctmbtn"
+        (click)="search()"
+        title="Buscar categorías por nombre"
+      >
+        <i class="bi bi-search"></i> Buscar
+      </button>
+      <button class="btn btn-secondary ctmbtn" (click)="clear()" title="Limpiar nombre">
+        <i class="bi bi-trash3"></i> Limpiar
+      </button>
+    </div>
+
+    <div class="col-md-4 list-group-btns">
+      <button
+        class="btn btn-success ctmbtn"
+        title="Redirigir a formulario de registro de nueva categoría"
+        (click)="new()"
+      >
+        <i class="bi bi-database-add"></i> Nuevo
+      </button>
+    </div>
+  </div>
+</form>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <!--<th>Código</th>-->
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th class="acction">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (category of categoriesItemsPage(); track category.id) {
+      <tr>
+        <!--<td>{{ category.id }}</td>-->
+        <td>{{ category.nombre }}</td>
+        <td>{{ category.descripcion }}</td>
+        <td>
+          <button
+            class="btn btn-outline-secondary me-2"
+            (click)="view(template, category)"
+            title="Ver"
+          >
+            <i class="bi bi-binoculars"></i>
+          </button>
+          <button class="btn btn-outline-primary me-2" [routerLink]="['/modules/categories/details', category.id]" title="Editar">
+            <i class="bi bi-pen"></i>
+          </button>
+          <button class="btn btn-outline-danger me-2" (click)="delete(category)" title="Eliminar">
+            <i class="bi bi-eraser"></i>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+  <tfoot></tfoot>
+</table>
+<div class="row">
+  <div class="col-xs-12 col-12">
+    <pagination
+      [totalItems]="categories().length"
+      [itemsPerPage]="itemsPerPage"
+      (pageChanged)="pageChanged($event)"
+    ></pagination>
+  </div>
+</div>
+
+<ng-template #template>
+  <div class="modal-header">
+    <h4 class="modal-title pull-left">Detalle de la categoría</h4>
+    <button
+      type="button"
+      class="btn-close close pull-right"
+      aria-label="Close"
+      (click)="modalRef?.hide()"
+    >
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="title">{{ categorySelected()?.nombre }}</div>
+
+    <div class="card">
+      <div class="card-body">
+        <h6 class="card-title">{{ categorySelected()?.descripcion }}</h6>
+        <!--<hr />-->
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary mt-5" (click)="closeView()">Close</button>
+  </div>
+</ng-template>

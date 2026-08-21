@@ -1,0 +1,142 @@
+<nav class="navbar fixed-top navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="./img/market-d.jpg" alt="" height="45px" />
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 me-5">
+        @for (item of menuSections; track item) {
+          @if (item.route) {
+            <li class="nav-item">
+              <a class="nav-link" [routerLink]="item.route">
+                @if (item.icon) {
+                  <i class="bi {{ item.icon }}"></i>
+                }
+                <span>{{ item.label }}</span>
+              </a>
+            </li>
+          }
+          @else if (item.action) {
+            <li class="nav-item">
+              <button class="nav-link btn btn-link" (click)="item.action()">{{ item.label }}</button>
+            </li>
+          }
+          @else if (item.children) {
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                >{{ item.label }}</a
+              >
+              <ul class="dropdown-menu dropdowDesing">
+                @for (subItem of item.children; track subItem) {
+                  @if (subItem.route) {
+                    <li>
+                      <a class="dropdown-item" [routerLink]="subItem.route">
+                        @if (subItem.icon) {
+                          <i class="bi {{ subItem.icon }}"></i>
+                        }
+                        <span>{{ subItem.label }}</span>
+                      </a>
+                    </li>
+                  } @else if (subItem.action) {
+                    <li>
+                      <hr class="dropdown-divider" />
+                    </li>
+                    <li>
+                      <a
+                        class="dropdown-item"
+                        href="#"
+                        (click)="subItem.action()"
+                        >{{ subItem.label }}</a
+                      >
+                    </li>
+                  }
+                }
+              </ul>
+            </li>
+          }
+        }
+      </ul>
+      <form class="d-flex" role="search">
+        <div class="row d-flex justify-content-between">
+          <div class="col-auto">
+            <ul class="nav nav-pills">
+              <li class="nav-item">
+                <a class="nav-links" aria-current="page" href="#">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-links" href="#">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="1.5"
+                    stroke="currentColor"
+                    class="size-6"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
+                    />
+                  </svg>
+                </a>
+              </li>
+              <li class="nav-item">
+                <div class="header__user">
+                  <div class="header__user__circle">
+                    <img
+                      [src]="usuario()?.urlFoto"
+                      alt="User"
+                      class="header__user__image">
+                  </div>
+                  <div class="header__user__detalle">
+                    <h5>{{ usuario()?.nombre }}</h5>
+                    <small>{{ usuario()?.correo }}</small>
+                  </div>
+                </div>
+              </li>
+              <li class="nav-item d-flex align-items-center">
+                <button type="button" class="btn btn-outline-danger d-flex align-items-center gap-2" (click)="logout()">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 1.25rem; height: 1.25rem;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" />
+                  </svg>
+                  <span>Salir</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>
